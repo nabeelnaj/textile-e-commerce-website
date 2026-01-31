@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loom & Thread | Premium Textiles</title>
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap');
+
+        :root {
+            --primary: #2d3436;
+            --accent: #b2bec3;
+            --soft-bg: #f9f9f9;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--soft-bg);
+            color: var(--primary);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .cart-sidebar {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .category-chip.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-2">
+                    <button id="mobile-menu-btn" class="md:hidden p-2">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <a href="#" class="brand-font text-2xl font-bold tracking-tight">LOOM & THREAD</a>
+                </div>
+                
+                <div class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-widest">
+                    <a href="#home" class="hover:text-gray-500 transition">Home</a>
+                    <a href="#shop" class="hover:text-gray-500 transition">Shop</a>
+                    <a href="#about" class="hover:text-gray-500 transition">Our Story</a>
+                    <a href="#contact" class="hover:text-gray-500 transition">Contact</a>
+                </div>
+
+                <div class="flex items-center space-x-5">
+                    <button class="hover:text-gray-500"><i data-lucide="search" class="w-5 h-5"></i></button>
+                    <button id="cart-btn" class="relative hover:text-gray-500">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-black text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu (Hidden by default) -->
+    <div id="mobile-menu" class="fixed inset-0 bg-white z-[60] flex flex-col items-center justify-center space-y-8 transform translate-x-full transition-transform duration-300 md:hidden">
+        <button id="close-menu" class="absolute top-8 right-8"><i data-lucide="x" class="w-8 h-8"></i></button>
+        <a href="#home" class="text-2xl brand-font">Home</a>
+        <a href="#shop" class="text-2xl brand-font">Shop</a>
+        <a href="#about" class="text-2xl brand-font">Our Story</a>
+        <a href="#contact" class="text-2xl brand-font">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative h-screen flex items-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&q=80&w=2000" alt="Textile background" class="w-full h-full object-cover opacity-90 scale-105">
+            <div class="absolute inset-0 bg-black/20"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white">
+            <div class="max-w-2xl animate-fade-in">
+                <span class="uppercase tracking-[0.3em] text-sm mb-4 block">New Collection 2024</span>
+                <h1 class="text-6xl md:text-8xl font-bold mb-6 leading-tight">The Art of <br>Organic Linen</h1>
+                <p class="text-lg mb-10 text-gray-100 font-light leading-relaxed">Sourced from the finest flax fields in Europe, our textiles are woven with heritage techniques and sustainable practices.</p>
+                <a href="#shop" class="inline-block bg-white text-black px-10 py-4 text-sm font-semibold uppercase tracking-widest hover:bg-black hover:text-white transition-all duration-300">Explore Shop</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Shop Section -->
+    <section id="shop" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+            <div>
+                <h2 class="text-4xl font-bold mb-4">Curated Materials</h2>
+                <p class="text-gray-500">Fine fabrics for home, fashion, and craft.</p>
+            </div>
+            
+            <div class="flex flex-wrap gap-3" id="filters">
+                <button class="category-chip active px-6 py-2 rounded-full border border-gray-200 text-sm transition" data-category="all">All</button>
+                <button class="category-chip px-6 py-2 rounded-full border border-gray-200 text-sm transition" data-category="linen">Linen</button>
+                <button class="category-chip px-6 py-2 rounded-full border border-gray-200 text-sm transition" data-category="cotton">Silk-Cotton</button>
+                <button class="category-chip px-6 py-2 rounded-full border border-gray-200 text-sm transition" data-category="wool">Merino Wool</button>
+            </div>
+        </div>
+
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Products injected by JS -->
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/40 z-[100] hidden opacity-0 transition-opacity duration-300"></div>
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-[101] cart-sidebar transform translate-x-full shadow-2xl flex flex-col">
+        <div class="p-6 border-b flex justify-between items-center">
+            <h2 class="text-xl font-bold brand-font">Your Selection</h2>
+            <button id="close-cart" class="p-2 hover:bg-gray-100 rounded-full"><i data-lucide="x"></i></button>
+        </div>
+        
+        <div id="cart-items" class="flex-grow overflow-y-auto p-6 space-y-6">
+            <!-- Cart items injected by JS -->
+            <div class="text-center text-gray-400 py-10">Your bag is empty.</div>
+        </div>
+
+        <div class="p-6 border-t bg-gray-50">
+            <div class="flex justify-between items-center mb-6">
+                <span class="text-gray-500 uppercase text-xs tracking-widest font-semibold">Subtotal</span>
+                <span id="cart-total" class="text-xl font-bold">$0.00</span>
+            </div>
+            <button onclick="alert('Proceeding to simulated checkout...')" class="w-full bg-black text-white py-4 font-bold uppercase tracking-widest hover:bg-gray-800 transition">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                <a href="#" class="brand-font text-2xl font-bold mb-6 block">LOOM & THREAD</a>
+                <p class="text-gray-500 max-w-md mb-8">Crafting high-quality, sustainable textiles since 1994. Our mission is to bring the timeless elegance of natural fibers into the modern home.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 border flex items-center justify-center rounded-full hover:bg-black hover:text-white transition"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                    <a href="#" class="w-10 h-10 border flex items-center justify-center rounded-full hover:bg-black hover:text-white transition"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                    <a href="#" class="w-10 h-10 border flex items-center justify-center rounded-full hover:bg-black hover:text-white transition"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase text-xs tracking-widest mb-6">Customer Care</h4>
+                <ul class="space-y-4 text-sm text-gray-500">
+                    <li><a href="#" class="hover:text-black">Shipping & Returns</a></li>
+                    <li><a href="#" class="hover:text-black">Fabric Care Guide</a></li>
+                    <li><a href="#" class="hover:text-black">Sustainability</a></li>
+                    <li><a href="#" class="hover:text-black">Wholesale</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase text-xs tracking-widest mb-6">Newsletter</h4>
+                <p class="text-sm text-gray-500 mb-4">Join our list for 10% off your first order.</p>
+                <div class="flex gap-2">
+                    <input type="email" placeholder="Email Address" class="bg-gray-50 border border-gray-200 px-4 py-2 text-sm w-full focus:outline-none focus:border-black">
+                    <button class="bg-black text-white px-4 py-2 text-sm uppercase">Join</button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-20 pt-8 border-t border-gray-50 text-center text-xs text-gray-400 uppercase tracking-widest">
+            &copy; 2024 Loom & Thread Textile Co. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Data Model
+        const products = [
+            { id: 1, name: "Heirloom French Linen", price: 45.00, category: "linen", image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&q=80&w=800" },
+            { id: 2, name: "Midnight Silk Velvet", price: 85.00, category: "linen", image: "https://images.unsplash.com/photo-1590739225287-bd31519780c3?auto=format&fit=crop&q=80&w=800" },
+            { id: 3, name: "Organic Raw Cotton", price: 32.00, category: "cotton", image: "https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&q=80&w=800" },
+            { id: 4, name: "Brushed Merino Wool", price: 110.00, category: "wool", image: "https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&q=80&w=800" },
+            { id: 5, name: "Sage Herringbone", price: 58.00, category: "wool", image: "https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&q=80&w=800" },
+            { id: 6, name: "Washed Indigo Denim", price: 40.00, category: "cotton", image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&q=80&w=800" },
+            { id: 7, name: "Natural Flax Scrim", price: 28.00, category: "linen", image: "https://images.unsplash.com/photo-1582738411706-bfc8e691d1c2?auto=format&fit=crop&q=80&w=800" },
+            { id: 8, name: "Cashmere Blend", price: 145.00, category: "wool", image: "https://images.unsplash.com/photo-1520006403909-838d6b92c22e?auto=format&fit=crop&q=80&w=800" }
+        ];
+
+        let cart = [];
+
+        // DOM Elements
+        const productGrid = document.getElementById('product-grid');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartCount = document.getElementById('cart-count');
+        const cartTotal = document.getElementById('cart-total');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const cartBtn = document.getElementById('cart-btn');
+        const closeCart = document.getElementById('close-cart');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu');
+
+        // Functions
+        function init() {
+            renderProducts('all');
+            lucide.createIcons();
+            
+            // Event Listeners
+            cartBtn.addEventListener('click', toggleCart);
+            closeCart.addEventListener('click', toggleCart);
+            cartOverlay.addEventListener('click', toggleCart);
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            closeMenuBtn.addEventListener('click', toggleMobileMenu);
+
+            document.querySelectorAll('.category-chip').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.category-chip').forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    renderProducts(e.target.dataset.category);
+                });
+            });
+        }
+
+        function renderProducts(filter) {
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+            productGrid.innerHTML = filtered.map(product => `
+                <div class="product-card animate-fade-in group">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-4 bg-gray-100">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="product-overlay absolute inset-0 bg-black/5 opacity-0 transition-opacity flex items-end p-4">
+                            <button onclick="addToCart(${product.id})" class="w-full bg-black text-white py-3 text-xs font-bold uppercase tracking-tighter transform translate-y-4 group-hover:translate-y-0 transition-all">Add to Bag</button>
+                        </div>
+                    </div>
+                    <h3 class="font-medium text-lg mb-1">${product.name}</h3>
+                    <p class="text-gray-500 font-light">$${product.price.toFixed(2)} / yd</p>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const inCart = cart.find(item => item.id === id);
+            
+            if (inCart) {
+                inCart.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCart();
+            if (cartSidebar.classList.contains('translate-x-full')) {
+                toggleCart();
+            }
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCart();
+        }
+
+        function updateQuantity(id, amt) {
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.quantity += amt;
+                if (item.quantity <= 0) removeFromCart(id);
+                else updateCart();
+            }
+        }
+
+        function updateCart() {
+            // Update counts
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            cartCount.innerText = count;
+            cartTotal.innerText = `$${total.toFixed(2)}`;
+
+            // Render items
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `<div class="text-center text-gray-400 py-10">Your bag is empty.</div>`;
+                return;
+            }
+
+            cartItemsContainer.innerHTML = cart.map(item => `
+                <div class="flex gap-4">
+                    <div class="w-20 h-24 bg-gray-100 flex-shrink-0">
+                        <img src="${item.image}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <h4 class="text-sm font-semibold">${item.name}</h4>
+                                <button onclick="removeFromCart(${item.id})" class="text-gray-400 hover:text-black"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1 uppercase tracking-widest">${item.category}</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-2">
+                            <div class="flex border items-center">
+                                <button onclick="updateQuantity(${item.id}, -1)" class="px-2 py-1 hover:bg-gray-100 text-xs">-</button>
+                                <span class="px-3 py-1 text-xs border-x">${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)" class="px-2 py-1 hover:bg-gray-100 text-xs">+</button>
+                            </div>
+                            <span class="text-sm font-bold">$${(item.price * item.quantity).toFixed(2)}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function toggleCart() {
+            cartSidebar.classList.toggle('translate-x-full');
+            cartOverlay.classList.toggle('hidden');
+            setTimeout(() => cartOverlay.classList.toggle('opacity-0'), 10);
+        }
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('translate-x-full');
+        }
+
+        // Initialize App
+        window.onload = init;
+    </script>
+</body>
+</html>
